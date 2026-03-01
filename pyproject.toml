@@ -1,0 +1,25 @@
+[project]
+name = "joystick-test"
+version = "0.1.0"
+description = "CLI joystick tester for standard USB/Xbox game controllers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pygame>=2.6",
+]
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+include = ["main.py"]
+
+[tool.hatch.build.targets.sdist]
+include = ["main.py", "README.md", "pyproject.toml"]
+
+[project.scripts]
+joystick-test = "main:main"
